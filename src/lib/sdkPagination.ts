@@ -383,30 +383,45 @@ export function runPaginationScenario(scenarioId: string): PaginationComparison 
   };
 }
 
-export const UPSTREAM_SDK_PATCH_DIFF = `diff --git a/packages/codegen-sdk/src/print-connection.ts b/packages/codegen-sdk/src/print-connection.ts
-index 8e2a41c..d7f903b 100644
---- a/packages/codegen-sdk/src/print-connection.ts
-+++ b/packages/codegen-sdk/src/print-connection.ts
-@@ -112,17 +112,17 @@ function printConnectionPageInfoHelpers(): string {
-   private _appendPageInfo(pageInfo?: PageInfo): void {
-     this._pageInfo = {
--      startCursor: this.pageInfo.startCursor,
--      endCursor: pageInfo?.endCursor ?? this.pageInfo.startCursor,
-+      startCursor: this.pageInfo.startCursor ?? pageInfo?.startCursor,
-+      endCursor: pageInfo?.endCursor ?? this.pageInfo.endCursor,
-       hasPreviousPage: this.pageInfo.hasPreviousPage,
-       hasNextPage: Boolean(pageInfo?.hasNextPage),
-     };
-   }
- 
-   private _prependPageInfo(pageInfo?: PageInfo): void {
-     this._pageInfo = {
--      startCursor: pageInfo?.startCursor ?? this.pageInfo.endCursor,
--      endCursor: this.pageInfo.endCursor,
-+      startCursor: pageInfo?.startCursor ?? this.pageInfo.startCursor,
-+      endCursor: this.pageInfo.endCursor ?? pageInfo?.endCursor,
-       hasPreviousPage: Boolean(pageInfo?.hasPreviousPage),
-       hasNextPage: this.pageInfo.hasNextPage,
-     };
-   }
-`;
+export const UPSTREAM_SDK_PATCH_DIFF = [
+  "diff --git a/packages/codegen-sdk/src/print-connection.ts b/packages/codegen-sdk/src/print-connection.ts",
+  "--- a/packages/codegen-sdk/src/print-connection.ts",
+  "+++ b/packages/codegen-sdk/src/print-connection.ts",
+  "@@ -171,27 +171,35 @@ export function printConnection(): string {",
+  '       ${printComment(["Update the pagination end cursor"])}',
+  "       private _appendPageInfo(${Sdk.PAGEINFO_NAME}?: ${Sdk.PAGEINFO_TYPE}) {",
+  "         if (this.${Sdk.PAGEINFO_NAME}) {",
+  "           ${printSet(",
+  "+            `this.${Sdk.PAGEINFO_NAME}.startCursor`,",
+  "+            `this.${Sdk.PAGEINFO_NAME}.startCursor ?? ${Sdk.PAGEINFO_NAME}?.startCursor`",
+  "+          )}",
+  "+          ${printSet(",
+  "             `this.${Sdk.PAGEINFO_NAME}.endCursor`,",
+  "-            `${Sdk.PAGEINFO_NAME}?.endCursor ?? this.${Sdk.PAGEINFO_NAME}.startCursor`",
+  "+            `${Sdk.PAGEINFO_NAME}?.endCursor ?? this.${Sdk.PAGEINFO_NAME}.endCursor`",
+  "           )}",
+  "           ${printSet(",
+  "             `this.${Sdk.PAGEINFO_NAME}.hasNextPage`,",
+  "             `${Sdk.PAGEINFO_NAME}?.hasNextPage ?? this.${Sdk.PAGEINFO_NAME}.hasNextPage`",
+  "           )}",
+  "         }",
+  "       }",
+  " ",
+  '       ${printComment(["Update the pagination start cursor"])}',
+  "       private _prependPageInfo(${Sdk.PAGEINFO_NAME}?: ${Sdk.PAGEINFO_TYPE}) {",
+  "         if (this.${Sdk.PAGEINFO_NAME}) {",
+  "           ${printSet(",
+  "             `this.${Sdk.PAGEINFO_NAME}.startCursor`,",
+  "             `${Sdk.PAGEINFO_NAME}?.startCursor ?? this.${Sdk.PAGEINFO_NAME}.startCursor`",
+  "           )}",
+  "+          ${printSet(",
+  "+            `this.${Sdk.PAGEINFO_NAME}.endCursor`,",
+  "+            `this.${Sdk.PAGEINFO_NAME}.endCursor ?? ${Sdk.PAGEINFO_NAME}?.endCursor`",
+  "+          )}",
+  "           ${printSet(",
+  "             `this.${Sdk.PAGEINFO_NAME}.hasPreviousPage`,",
+  "             `${Sdk.PAGEINFO_NAME}?.hasPreviousPage ?? this.${Sdk.PAGEINFO_NAME}.hasPreviousPage`",
+  "           )}",
+  "         }",
+  "       }",
+].join("\n");

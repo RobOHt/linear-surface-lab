@@ -22,7 +22,7 @@ Testing a live Free-tier workspace (`Sync Engine & Agent Spec` Document + Issues
 | View | Shortcut | What it lets you run |
 | --- | --- | --- |
 | **Editor & CRDT** | `1` | Live `Y.Doc`-backed Linear Document editor with draggable table columns, persistent heading/code/collapsible UUIDs, inline comment anchors, `user_with_agent` blue diff bars (`Highlight changes`), Docked vs Floating Agent drawer toggle, 3-way edit simulator (`CRDT Bridge Fix` vs `GraphQL RMW #1206` vs `MCP Patch No Guide`), and live Yjs binary + Markdown inspector. |
-| **MCP Skill Router** | `2` | Full audit of the live 138-tool `mcp.linear.app/mcp` snapshot, interactive progressive-disclosure skill router cutting ~130k tokens to ~5k-9k tokens (>93% reduction) while injecting the missing `rich-text-editing` guide and fixing `destructiveHint` metadata, plus verbatim JSON-RPC contract bug reproducers. |
+| **MCP Skill Router** | `2` | Full audit of the live 138-tool `mcp.linear.app/mcp` snapshot, interactive progressive-disclosure skill router cutting 520.6 KB (~130.1k tokens) by 80.0%-94.3% across realistic workflows while injecting the missing `rich-text-editing` guide and fixing `destructiveHint` metadata, plus verbatim JSON-RPC contract bug reproducers. |
 | **SDK #1361 Fix** | `3` | Interactive step-through comparison of upstream `@linear/sdk v104.3.0` vs patched `print-connection.ts` across empty final page, empty first page, double empty tail, and multi-page sync scenarios, alongside the unified diff patch. |
 | **Eval Suite (48)** | `4` | Live in-browser runner executing all 48 deterministic verification cases (`14` CRDT round-trip, `12` v4a patch, `12` MCP router/schema, `10` SDK pagination). |
 

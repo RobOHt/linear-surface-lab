@@ -124,7 +124,7 @@ export function Sidebar({
           </div>
           <div className="sidebar-note-row">
             <span>MCP schema</span>
-            <strong>{(CAPTURE_METADATA.totalBytes / 1024).toFixed(1)} KB</strong>
+            <strong>{(CAPTURE_METADATA.totalBytes / 1000).toFixed(1)} KB</strong>
           </div>
           <div className="sidebar-note-row">
             <span>Destructive writes</span>

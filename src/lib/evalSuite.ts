@@ -982,12 +982,12 @@ const EVAL_SPECS: EvalSpec[] = [
         "Diff missing target path"
       );
       assert(
-        UPSTREAM_SDK_PATCH_DIFF.includes("+      endCursor: pageInfo?.endCursor ?? this.pageInfo.endCursor,"),
+        UPSTREAM_SDK_PATCH_DIFF.includes("?.endCursor ?? this.${Sdk.PAGEINFO_NAME}.endCursor"),
         "Diff missing _appendPageInfo endCursor fix"
       );
       assert(
-        UPSTREAM_SDK_PATCH_DIFF.includes("+      startCursor: pageInfo?.startCursor ?? this.pageInfo.startCursor,"),
-        "Diff missing _prependPageInfo startCursor fix"
+        UPSTREAM_SDK_PATCH_DIFF.includes("this.${Sdk.PAGEINFO_NAME}.endCursor ?? ${Sdk.PAGEINFO_NAME}?.endCursor"),
+        "Diff missing _prependPageInfo endCursor symmetry fix"
       );
       return "Verified unified diff targets print-connection.ts and patches both _appendPageInfo and _prependPageInfo";
     },

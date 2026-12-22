@@ -169,7 +169,7 @@ export function McpRouterView({ externalPresetRequest }: McpRouterViewProps) {
               </div>
               <div className="kpi-value">{audit.totalTools} tools</div>
               <div className="kpi-sub mono">
-                {(audit.totalBytes / 1024).toFixed(1)} KB (~
+                {(audit.totalBytes / 1000).toFixed(1)} KB (~
                 {(audit.totalTokens / 1000).toFixed(1)}k tokens)
               </div>
             </div>
@@ -217,7 +217,7 @@ export function McpRouterView({ externalPresetRequest }: McpRouterViewProps) {
                 {routeResult.reductionPct.toFixed(1)}%
               </div>
               <div className="kpi-sub mono">
-                {(routeResult.loadedBytes / 1024).toFixed(1)} KB (~
+                {(routeResult.loadedBytes / 1000).toFixed(1)} KB (~
                 {(routeResult.loadedTokens / 1000).toFixed(1)}k tok) loaded
               </div>
             </div>
@@ -300,7 +300,7 @@ export function McpRouterView({ externalPresetRequest }: McpRouterViewProps) {
                       dumped upfront)
                     </span>
                     <span className="mono" style={{ color: "var(--accent-crimson)" }}>
-                      {(routeResult.baselineBytes / 1024).toFixed(1)} KB (~
+                      {(routeResult.baselineBytes / 1000).toFixed(1)} KB (~
                       {(routeResult.baselineTokens / 1000).toFixed(1)}k tok)
                     </span>
                   </div>
@@ -323,7 +323,7 @@ export function McpRouterView({ externalPresetRequest }: McpRouterViewProps) {
                         className="mono"
                         style={{ color: "var(--accent-emerald)" }}
                       >
-                        {(routeResult.loadedBytes / 1024).toFixed(1)} KB (~
+                        {(routeResult.loadedBytes / 1000).toFixed(1)} KB (~
                         {(routeResult.loadedTokens / 1000).toFixed(1)}k tok)
                       </span>
                       <span className="pill pill-emerald pill-mono">
@@ -378,7 +378,7 @@ export function McpRouterView({ externalPresetRequest }: McpRouterViewProps) {
                   )}
                   {routeResult.injectedGuides.map((g) => (
                     <span key={g.name} className="pill pill-agent pill-mono">
-                      + guide:{g.name} ({(g.bytes / 1024).toFixed(1)} KB)
+                      + guide:{g.name} ({(g.bytes / 1000).toFixed(1)} KB)
                     </span>
                   ))}
                 </div>
@@ -502,7 +502,7 @@ export function McpRouterView({ externalPresetRequest }: McpRouterViewProps) {
                           className="mono"
                           style={{ fontSize: "10.5px", color: "var(--text-muted)" }}
                         >
-                          {(tool.bytes / 1024).toFixed(1)} KB
+                          {(tool.bytes / 1000).toFixed(1)} KB
                         </span>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
