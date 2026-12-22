@@ -1,0 +1,26 @@
+diff --git a/packages/codegen-sdk/src/print-connection.ts b/packages/codegen-sdk/src/print-connection.ts
+index 8e2a41c..d7f903b 100644
+--- a/packages/codegen-sdk/src/print-connection.ts
++++ b/packages/codegen-sdk/src/print-connection.ts
+@@ -112,17 +112,17 @@ function printConnectionPageInfoHelpers(): string {
+   private _appendPageInfo(pageInfo?: PageInfo): void {
+     this._pageInfo = {
+-      startCursor: this.pageInfo.startCursor,
+-      endCursor: pageInfo?.endCursor ?? this.pageInfo.startCursor,
++      startCursor: this.pageInfo.startCursor ?? pageInfo?.startCursor,
++      endCursor: pageInfo?.endCursor ?? this.pageInfo.endCursor,
+       hasPreviousPage: this.pageInfo.hasPreviousPage,
+       hasNextPage: Boolean(pageInfo?.hasNextPage),
+     };
+   }
+ 
+   private _prependPageInfo(pageInfo?: PageInfo): void {
+     this._pageInfo = {
+-      startCursor: pageInfo?.startCursor ?? this.pageInfo.endCursor,
+-      endCursor: this.pageInfo.endCursor,
++      startCursor: pageInfo?.startCursor ?? this.pageInfo.startCursor,
++      endCursor: this.pageInfo.endCursor ?? pageInfo?.endCursor,
+       hasPreviousPage: Boolean(pageInfo?.hasPreviousPage),
+       hasNextPage: this.pageInfo.hasNextPage,
+     };
+   }
